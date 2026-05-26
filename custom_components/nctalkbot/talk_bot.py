@@ -29,42 +29,7 @@ class TalkBot:
         timeout=5,
     ) -> httpx.Response:
         """Send a message and returns the response."""
-
-        if not token:
-            raise ValueError("Specify 'token' value.")
-
-        reference_id = hashlib.sha256(os.urandom(16)).hexdigest()
-        data = {
-            "message": message,
-            "referenceId": reference_id,
-        }
-
-        if reply_to:
-            data["replyTo"] = reply_to
-
-        if silent:
-            data["silent"] = silent
-
-        random = secrets.token_hex(32)
-        hmac_sign = generate_signature(data["message"], self.shared_secret, random)
-        headers = {
-            "X-Nextcloud-Talk-Bot-Random": random,
-            "X-Nextcloud-Talk-Bot-Signature": hmac_sign.hexdigest(),
-            "OCS-APIRequest": "true",
-        }
-        url = self.nc_url + f"/ocs/v2.php/apps/spreed/api/v1/bot/{token}/message"
-
-        _LOGGER.debug("Sending %s with header %s to %s", data, headers, url)
-
-        async with httpx.AsyncClient() as client:
-            r = await client.post(
-                url=url,
-                json=data,
-                headers=headers,
-                timeout=timeout,
-            )
-
-        return r
+        pass
 
 
 @staticmethod

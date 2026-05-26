@@ -36,8 +36,7 @@ async def async_get_service(
     ) = None,  # pylint: disable=unused-argument
 ) -> BaseNotificationService | None:
     """Return the notify service."""
-
-    return TalkBotNotificationService(config)
+    pass
 
 
 class TalkBotNotificationService(BaseNotificationService):  # pylint: disable=abstract-method
@@ -51,30 +50,4 @@ class TalkBotNotificationService(BaseNotificationService):  # pylint: disable=ab
 
     async def async_send_message(self, message="", **kwargs):
         """Send a message to Nextcloud Talk bot."""
-
-        targets = kwargs.get("target")
-        if not targets and self.default_target_room is not None:
-            targets = {self.default_target_room}
-        if not targets:
-            _LOGGER.error("No targets specified. Default room not set")
-        else:
-            for target in targets:
-                try:
-                    reply_to = ""
-                    silent = False
-                    if isinstance(kwargs.get("data"), dict):
-                        reply_to = kwargs["data"].get("reply_to", "")
-                        silent = kwargs["data"].get("silent", False)
-
-                    r = await self.bot.async_send_message(
-                        message, target, reply_to, silent
-                    )
-                    if not r.status_code == 201:
-                        _LOGGER.error(
-                            "Nextcloud Talk Bot rejected the message."
-                            + " Secret or room name may be wrong."
-                            + " Status code when posting message: %d",
-                            r.status_code,
-                        )
-                except Exception as e:  # pylint: disable=broad-except
-                    _LOGGER.error("Error sending message: %s", e)
+        pass

@@ -102,32 +102,12 @@ async def handle_webhook(
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up the component."""
-    hass.data.setdefault(DOMAIN, {})
-    hass.data[DOMAIN] = entry.data
-    url = entry.data[CONF_URL]
-
-    try:
-        if not await check_capability(url, "bots-v1"):
-            _LOGGER.error("Nextcloud instance does not support bots")
-            return False
-    except (asyncio.TimeoutError, TimeoutException) as ex:
-        raise ConfigEntryNotReady(f"Timeout while connecting to {url}") from ex
-
-    webhook.async_register(
-        hass,
-        DOMAIN,
-        DOMAIN,
-        entry.data[CONF_WEBHOOK_ID],
-        handle_webhook,
-        allowed_methods=["POST"],
-    )
-    return True
+    pass
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
-    webhook.async_unregister(hass, entry.data[CONF_WEBHOOK_ID])
-    return True
+    pass
 
 
 async_remove_entry = config_entry_flow.webhook_async_remove_entry
